@@ -32,6 +32,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ensureBundledContent()
         scheduleContentSync()
         buildInterface()
         webView.loadUrl("https://appassets.androidplatform.net/app/index.html")
@@ -118,6 +119,21 @@ class MainActivity : Activity() {
         root.addView(progress, LinearLayout.LayoutParams(-1, 4))
         root.addView(webView, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
+    }
+
+    private fun ensureBundledContent() {
+        fun copyTree(assetPath: String, target: File) {
+            val children = assets.list(assetPath) ?: emptyArray()
+            if (children.isNotEmpty()) {
+                target.mkdirs()
+                for (child in children) copyTree("$assetPath/$child", File(target, child))
+            } else {
+                if (target.exists()) return
+                target.parentFile?.mkdirs()
+                assets.open(assetPath).use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+            }
+        }
+        copyTree("www", File(filesDir, "www"))
     }
 
     private fun scheduleContentSync() {
