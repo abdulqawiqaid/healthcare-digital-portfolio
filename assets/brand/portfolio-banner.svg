@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Dr. AbdulQawi Almohamadi — Healthcare Digital Portfolio</title>
+  <desc id="desc">Professional portfolio banner combining healthcare, quality, and digital health themes in navy, teal, and gold.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a33"/>
+      <stop offset="0.58" stop-color="#0b3554"/>
+      <stop offset="1" stop-color="#087e83"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#36c6bb"/>
+      <stop offset="1" stop-color="#e0b85b"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffffff" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="26" fill="url(#dots)"/>
+  <circle cx="1030" cy="165" r="205" fill="#35c6bb" opacity=".08"/>
+  <circle cx="1080" cy="165" r="145" fill="none" stroke="#ffffff" stroke-opacity=".15" stroke-width="2"/>
+  <circle cx="1080" cy="165" r="105" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <g transform="translate(1000 83)" stroke="#e4f7f5" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M80 0v160M0 80h160"/>
+    <circle cx="80" cy="80" r="92" stroke="url(#accent)" stroke-width="4"/>
+  </g>
+  <g fill="#d8f5f1" opacity=".8">
+    <circle cx="930" cy="76" r="6"/><circle cx="1160" cy="92" r="5"/><circle cx="945" cy="270" r="4"/><circle cx="1148" cy="260" r="7"/>
+  </g>
+  <path d="M72 286H1128" stroke="url(#accent)" stroke-width="4" opacity=".9"/>
+  <text x="76" y="106" fill="#8ee2d7" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4">HEALTHCARE • LEADERSHIP • DIGITAL INNOVATION</text>
+  <text x="76" y="169" fill="#ffffff" font-family="Arial, sans-serif" font-size="43" font-weight="700">Dr. AbdulQawi Almohamadi</text>
+  <text x="78" y="211" fill="#d7e8f2" font-family="Arial, sans-serif" font-size="23">Physician | Clinical Director | Healthcare Management Expert</text>
+  <text x="78" y="253" fill="#f0c96e" font-family="Arial, sans-serif" font-size="20" font-weight="600">Quality &amp; Patient Safety  •  Health Informatics  •  Digital Health</text>
+  <text x="1125" y="325" fill="#d8f5f1" font-family="Arial, sans-serif" font-size="13" text-anchor="end" letter-spacing="2">ABDULQAWIQAID.ORG</text>
+</svg>
