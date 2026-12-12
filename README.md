@@ -26,36 +26,12 @@ It is **not** a mirror of the source repositories and does not contain productio
 
 ## Featured projects
 
-### 1. Digital Health Plus
-
-An educational publication and documentation initiative covering digital health, medical informatics, EHIS, healthcare innovation, and responsible AI in healthcare.
-
-- **Focus:** health information systems, evidence-informed content, digital transformation, and editorial governance.
-- **Public publication:** [digitalhealthplus.blogspot.com](https://digitalhealthplus.blogspot.com)
-- **Source repository:** private; not mirrored here.
-
-### 2. Azal Hospital — Quality & Patient Safety and digital services
-
-A collection of hospital-focused digital initiatives, including quality and patient-safety workflows and appointment-related application concepts.
-
-- **Focus:** quality management, patient safety, operational workflows, and service access.
-- **Disclosure:** this portfolio provides a high-level description only. It does not publish hospital records, internal policies, user data, production configuration, or source code.
-- **Source repository:** private; not mirrored here.
-
-### 3. AbdulQawi Executive AI MCP
-
-A secure-by-design prototype exploring permission-aware integration for executive email and calendar workflows.
-
-- **Focus:** identity and access controls, read-only integrations, structured executive briefings, encrypted credential storage, and audit-event minimization.
-- **Important limitation:** a software prototype and documentation project, not a claim of production deployment or independent security certification.
-- **Source repository:** private; not mirrored here.
-
-### 4. AbdulQawi Medical Blog application
-
-A mobile application prototype for discovering and reading public healthcare and medical-blog content.
-
-- **Focus:** Arabic-first content access, article reading, offline reading concepts, and accessible user experience.
-- **Source repository:** private; not mirrored here.
+| Project | Focus | Public documentation |
+| --- | --- | --- |
+| Digital Health knowledge platform | Digital health, EHIS, health informatics, and responsible AI education. | [Project brief](projects/digital-health-knowledge-platform.md) |
+| Azal Hospital initiatives | Quality, patient safety, and digital service concepts. | [Project brief](projects/azal-hospital-initiatives.md) |
+| AbdulQawi Executive AI MCP | Prototype exploring permission-aware executive workflows. | [Project brief](projects/executive-ai-mcp.md) |
+| Medical Blog mobile app | Arabic-first access to public healthcare content. | [Project brief](projects/medical-blog-mobile-app.md) |
 
 ## Professional background
 
@@ -80,6 +56,7 @@ Community Medicine, Public Health, Healthcare Management, Clinical Governance, Q
 ## External profiles
 
 - [Professional website and CV](https://www.abdulqawiqaid.org/p/cv.html)
+- [Digital health knowledge guide](https://www.abdulqawiqaid.org/p/digitalhealth-index.html)
 - [LinkedIn](https://www.linkedin.com/in/abdulqawiqaid)
 - [ORCID](https://orcid.org/0000-0002-9472-6667)
 - [ResearchGate](https://www.researchgate.net/profile/Abdulqawi-Almohamadi-2)
@@ -105,11 +82,12 @@ Project summaries are descriptive, not endorsements or certifications. Their inc
 healthcare-digital-portfolio/
 ├── README.md
 ├── SECURITY.md
-├── LICENSE
 ├── docs/
 │   ├── PROJECT-CATALOG.md
 │   ├── PUBLICATION-CHECKLIST.md
 │   └── SECURITY-REVIEW-STATUS.md
+├── projects/
+│   └── *.md
 └── assets/
     └── README.md
 ```
