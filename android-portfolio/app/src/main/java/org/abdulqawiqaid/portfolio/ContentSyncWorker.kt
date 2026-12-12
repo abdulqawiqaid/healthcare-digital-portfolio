@@ -20,7 +20,8 @@ class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(con
         )
         return try {
             for (path in assets) {
-                val url = URL("https://raw.githubusercontent.com/abdulqawiqaid/healthcare-digital-portfolio/main/docs/$path")
+                val remotePath = if (path.startsWith("assets/")) path else "docs/$path"
+                val url = URL("https://raw.githubusercontent.com/abdulqawiqaid/healthcare-digital-portfolio/main/$remotePath")
                 val connection = (url.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 12000
                     readTimeout = 20000
@@ -33,10 +34,8 @@ class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(con
                     target.parentFile?.mkdirs()
                     val temp = File(target.parentFile, target.name + ".download")
                     connection.inputStream.use { input -> temp.outputStream().use { output -> input.copyTo(output) } }
-                    if (!temp.renameTo(target)) {
-                        target.delete()
-                        if (!temp.renameTo(target)) throw IllegalStateException("Cannot replace $path")
-                    }
+                    if (target.exists() && !target.delete()) throw IllegalStateException("Cannot replace $path")
+                    if (!temp.renameTo(target)) throw IllegalStateException("Cannot install update $path")
                 } finally {
                     connection.disconnect()
                 }
