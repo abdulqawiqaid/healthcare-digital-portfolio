@@ -1,13 +1,13 @@
 # Project Catalog
 
-This catalog contains public-facing descriptions only. Private repositories remain the authoritative source for their respective projects; no source code is copied into this portfolio.
+This catalog contains public-facing descriptions only. It does not mirror private source repositories or disclose internal implementation details.
 
-| Project | Public summary | Source |
+| Project | Public summary | Project brief |
 | --- | --- | --- |
-| Digital Health Plus | Digital-health education, health informatics, EHIS, and responsible AI. | [Public publication](https://digitalhealthplus.blogspot.com) |
-| Azal Hospital initiatives | High-level overview of quality, patient safety, appointments, and digital service concepts. | Private repository; no code or internal records mirrored. |
-| AbdulQawi Executive AI MCP | Prototype for permission-aware, read-only executive email and calendar workflows. | Private repository; no code or operational configuration mirrored. |
-| AbdulQawi Medical Blog app | Arabic-first mobile reading experience for public blog content. | Private repository; no code mirrored. |
+| Digital Health knowledge platform | Digital-health education, health informatics, EHIS, and responsible AI. | [Read brief](../projects/digital-health-knowledge-platform.md) |
+| Azal Hospital initiatives | High-level overview of quality, patient safety, and digital service concepts. | [Read brief](../projects/azal-hospital-initiatives.md) |
+| AbdulQawi Executive AI MCP | Prototype exploring permission-aware executive email and calendar workflows. | [Read brief](../projects/executive-ai-mcp.md) |
+| Medical Blog mobile app | Arabic-first mobile reading experience for public healthcare content. | [Read brief](../projects/medical-blog-mobile-app.md) |
 
 ## Publication boundary
 
