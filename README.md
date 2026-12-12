@@ -78,6 +78,15 @@ Never publish:
 
 Project summaries are descriptive, not endorsements or certifications. Their inclusion does not imply that a system is deployed, approved for clinical use, compliant with a particular regulation, or independently security-audited.
 
+## Portfolio website
+
+A responsive static portfolio site is prepared in the `docs/` directory for GitHub Pages. It includes four original SVG project illustrations and a mobile-friendly project showcase.
+
+- [Website source](docs/index.html)
+- [Brand guide](assets/brand/BRAND-GUIDE.md)
+
+GitHub Pages has **not** been enabled. Site publication requires a separate approval and repository Pages configuration.
+
 ## Repository structure
 
 ```text
