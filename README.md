@@ -10,6 +10,8 @@ Maintained by **Dr. AbdulQawi Almohamadi** — Physician, Clinical Director, and
 
 ---
 
+![Dr. AbdulQawi Almohamadi — Healthcare Digital Portfolio](assets/brand/portfolio-banner.svg)
+
 ## About
 
 This repository is a curated, public-facing portfolio of selected healthcare and digital-health work. It presents project summaries, objectives, capabilities, and non-confidential documentation.
