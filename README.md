@@ -4,6 +4,8 @@
 
 Maintained by **Dr. AbdulQawi Almohamadi** — Physician, Clinical Director, and healthcare management professional.
 
+![AI-generated professional portrait concept for Dr. AbdulQawi Almohamadi](docs/assets/profile-portrait.webp)
+
 [![Professional Website](https://img.shields.io/badge/Website-abdulqawiqaid.org-1d4ed8)](https://www.abdulqawiqaid.org)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2)](https://www.linkedin.com/in/abdulqawiqaid)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--9472--6667-A6CE39)](https://orcid.org/0000-0002-9472-6667)
