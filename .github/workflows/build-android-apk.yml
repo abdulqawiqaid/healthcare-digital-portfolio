@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - android/offline-portfolio-app-2026-12-13
+      - android/final-portrait-rebased-2026-12-13
     paths:
       - 'android-portfolio/**'
       - '.github/workflows/build-android-apk.yml'
