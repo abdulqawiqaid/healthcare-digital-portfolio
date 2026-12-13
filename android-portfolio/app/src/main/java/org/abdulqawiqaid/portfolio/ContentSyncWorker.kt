@@ -6,6 +6,8 @@ import androidx.work.WorkerParameters
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
@@ -18,11 +20,10 @@ class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(con
             "assets/projects/executive-ai.svg",
             "assets/projects/medical-app.svg",
             "assets/profile-portrait.webp",
-            "assets/profile-portrait-final.png"
         )
         return try {
             for (path in assets) {
-                val remotePath = if (path.startsWith("assets/")) path else "docs/$path"
+                val remotePath = "docs/$path"
                 val url = URL("https://raw.githubusercontent.com/abdulqawiqaid/healthcare-digital-portfolio/main/$remotePath")
                 val connection = (url.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 12000
@@ -36,8 +37,11 @@ class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(con
                     target.parentFile?.mkdirs()
                     val temp = File(target.parentFile, target.name + ".download")
                     connection.inputStream.use { input -> temp.outputStream().use { output -> input.copyTo(output) } }
-                    if (target.exists() && !target.delete()) throw IllegalStateException("Cannot replace $path")
-                    if (!temp.renameTo(target)) throw IllegalStateException("Cannot install update $path")
+                    try {
+                        Files.move(temp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                    } finally {
+                        if (temp.exists()) temp.delete()
+                    }
                 } finally {
                     connection.disconnect()
                 }
