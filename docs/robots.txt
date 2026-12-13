@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulqawiqaid.github.io/healthcare-digital-portfolio/sitemap.xml
