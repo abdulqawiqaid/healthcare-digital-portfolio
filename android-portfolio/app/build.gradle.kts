@@ -22,6 +22,6 @@ android {
 }
 dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
-    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
     implementation("androidx.core:core-ktx:1.15.0")
 }
