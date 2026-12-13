@@ -20,8 +20,7 @@ gradle wrapper --gradle-version 8.9
 APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Content updates
-The sync worker downloads only fixed public files from:
-`raw.githubusercontent.com/abdulqawiqaid/healthcare-digital-portfolio/main/docs/`.
+The sync worker downloads only a fixed allowlist of public files from the repository's `docs/` directory. Downloads are written to temporary files and replace local files only after a complete response is received.
 The bundled version remains available if network access or update download fails.
 
 ## Privacy and release
