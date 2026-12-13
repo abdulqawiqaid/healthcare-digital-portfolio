@@ -1,0 +1,33 @@
+name: Portfolio Quality Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+      - 'tests/**'
+      - '.github/workflows/portfolio-quality.yml'
+  push:
+    branches:
+      - 'review/**'
+    paths:
+      - 'docs/**'
+      - 'tests/**'
+      - '.github/workflows/portfolio-quality.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate portfolio
+        run: python tests/validate_portfolio.py
