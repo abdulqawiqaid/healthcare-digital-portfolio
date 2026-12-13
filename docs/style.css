@@ -4,3 +4,8 @@
 .hero-portrait{position:absolute;inset-inline-end:max(7vw,32px);top:26%;width:clamp(190px,22vw,270px);aspect-ratio:1/1;border:4px solid #e0b85b;border-radius:24px;overflow:hidden;box-shadow:0 18px 48px #0005;z-index:1;background:#0b3554}
 .hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
 @media(max-width:760px){.hero-content{max-width:100%;margin-inline:auto}.hero-portrait{width:112px;top:88px;inset-inline-end:20px;border-width:2px;border-radius:16px;opacity:.92}.hero h1,.hero .role,.hero .intro{max-width:calc(100% - 105px)}.hero-orbit{display:none}}
+
+/* Show the complete profile photograph without cropping. */
+.hero-portrait{width:clamp(190px,22vw,270px);aspect-ratio:3/2;height:auto;border-radius:18px;background:#0b3554;}
+.hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:center;background:#0b3554;}
+@media(max-width:760px){.hero-portrait{width:112px;aspect-ratio:3/2;height:auto;top:88px;inset-inline-end:20px;border-radius:12px;}.hero-portrait img{object-fit:contain;}.hero h1,.hero .role,.hero .intro{max-width:calc(100% - 105px);}}
