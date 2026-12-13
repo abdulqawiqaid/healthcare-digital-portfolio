@@ -6,8 +6,6 @@ import androidx.work.WorkerParameters
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 
 class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
@@ -38,7 +36,7 @@ class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(con
                     val temp = File(target.parentFile, target.name + ".download")
                     connection.inputStream.use { input -> temp.outputStream().use { output -> input.copyTo(output) } }
                     try {
-                        Files.move(temp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                        android.system.Os.rename(temp.absolutePath, target.absolutePath)
                     } finally {
                         if (temp.exists()) temp.delete()
                     }
