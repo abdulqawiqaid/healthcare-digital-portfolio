@@ -17,7 +17,7 @@ class ContentSyncWorker(context: Context, params: WorkerParameters) : Worker(con
             "assets/projects/azal-quality.svg",
             "assets/projects/executive-ai.svg",
             "assets/projects/medical-app.svg",
-            "assets/profile-portrait.webp"
+            "assets/profile-portrait-final.png"
         )
         return try {
             for (path in assets) {
