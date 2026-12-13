@@ -118,4 +118,26 @@ try:
 except ET.ParseError as exc:
     fail(f"Invalid sitemap XML: {exc}")
 
+
+# The approved portrait is stored as a PNG in the Android source assets.
+portrait_url = "https://raw.githubusercontent.com/abdulqawiqaid/healthcare-digital-portfolio/main/android-portfolio/app/src/main/assets/www/assets/profile-portrait-final.png"
+if portrait_url not in html:
+    fail("Portfolio page must use the final PNG portrait source")
+if "assets/profile-portrait.webp" in html:
+    fail("Legacy WebP portrait reference must not be used")
+android_index = ROOT / "android-portfolio/app/src/main/assets/www/index.html"
+sync_worker = ROOT / "android-portfolio/app/src/main/java/org/abdulqawiqaid/portfolio/ContentSyncWorker.kt"
+if not android_index.is_file() or not sync_worker.is_file():
+    fail("Android page or content sync worker is missing")
+android_html = android_index.read_text(encoding="utf-8")
+worker_source = sync_worker.read_text(encoding="utf-8")
+if 'src="assets/profile-portrait-final.png"' not in android_html:
+    fail("Android bundled page must display the local final PNG portrait")
+if "assets/profile-portrait.webp" in worker_source:
+    fail("Android content sync must not request the invalid legacy WebP portrait")
+if "android-portfolio/app/src/main/assets/www/$path" not in worker_source:
+    fail("Android sync worker must fetch the final portrait from the bundled source asset")
+if portrait_url not in worker_source:
+    fail("Android sync worker must rewrite the remote portrait URL for offline use")
+
 print("PASS: portfolio HTML, metadata, structured data, local assets, anchors, accessibility hooks, and sitemap.")
