@@ -1,0 +1,70 @@
+name: Android Release Candidate (Unsigned)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'android-portfolio/**'
+      - '.github/workflows/android-release-candidate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  release-candidate:
+    name: Build unsigned release artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.9'
+
+      - name: Generate Gradle wrapper
+        working-directory: android-portfolio
+        run: gradle wrapper --gradle-version 8.9
+
+      - name: Build unsigned release APK and AAB
+        working-directory: android-portfolio
+        run: ./gradlew --no-daemon clean assembleRelease bundleRelease
+
+      - name: Validate package metadata and generate checksums
+        working-directory: android-portfolio
+        run: |
+          APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          AAB="app/build/outputs/bundle/release/app-release.aab"
+          test -s "$APK"
+          test -s "$AAB"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -E "^(package:|sdkVersion:|targetSdkVersion:)"
+          sha256sum "$APK" "$AAB" > release-candidate-SHA256SUMS.txt
+
+      - name: Upload unsigned release candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: healthcare-digital-portfolio-unsigned-release-candidate
+          path: |
+            android-portfolio/app/build/outputs/apk/release/app-release-unsigned.apk
+            android-portfolio/app/build/outputs/bundle/release/app-release.aab
+            android-portfolio/release-candidate-SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
